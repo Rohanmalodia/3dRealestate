@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dillusion | Property Listings</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #1a1a1a;
+            --text-dim: #666;
+            --accent: #0071e3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: left;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        /* THE HORIZONTAL LISTING CARD */
+        .property-card {
+            display: flex;
+            background: var(--card-bg);
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        /* LEFT SIDE: THUMBNAIL */
+        .thumbnail-side {
+            width: 45%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            min-height: 250px;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .play-btn::after {
+            content: '';
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid var(--accent);
+            margin-left: 4px;
+        }
+
+        /* RIGHT SIDE: INFO */
+        .info-side {
+            width: 55%;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e1f0ff;
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-side h2 { margin: 0 0 5px 0; font-size: 1.5rem; }
+        .location { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 15px; }
+        .details { display: flex; gap: 20px; font-size: 0.9rem; margin-bottom: 20px; }
+        .details span { color: var(--text-dim); }
+        .details b { color: var(--text-main); }
+
+        .btn-view {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* 1.5X POPUP MODAL */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            width: 95%;
+            max-width: 1350px; /* 1.5x Size */
+            height: 750px;
+            background: #000;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px; right: 0;
+            color: white; cursor: pointer;
+            background: none; border: none; font-size: 1.2rem;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; border-radius: 12px; }
+
+        /* RESPONSIVE: Stack on mobile */
+        @media (max-width: 768px) {
+            .property-card { flex-direction: column; }
+            .thumbnail-side, .info-side { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Dillusion Properties</h1>
+        <p>Featured Interactive 3D Showcases</p>
+    </header>
+
+    
+
+    <div class="property-card" onclick="openMe('https://showcase.shapespark.com/infinity_garden_by_aura3dstudio/#autoplay')">
+        <div class="thumbnail-side" style="background-image: url('https://www.shapespark.com/v225/img/portfolio/infinity_garden_by_aura3dstudio-2x.jpg')">
+            <div class="play-overlay"><div class="play-btn"></div></div>
+        </div>
+        <div class="info-side">
+            <div>
+                <span class="tag">LUXURY GARDEN</span>
+                <h2>Infinity Garden</h2>
+                <p class="location">Designed by Aura3DStudio</p>
+                <div class="details">
+                    <span><b>Outdoor</b> Space</span>
+                    <span><b>360°</b> View</span>
+                    <span><b>VR</b> Ready</span>
+                </div>
+            </div>
+            <button class="btn-view">Launch 3D Walkthrough</button>
+        </div>
+    </div>
+
+    <div class="property-card" onclick="openMe('https://showcase.shapespark.com/velux-house-mobile_by_littlemoon/#autoplay')">
+        <div class="thumbnail-side" style="background-image: url('https://www.shapespark.com/v225/img/portfolio/velux-house-mobile_by_littlemoon-2x.jpg')">
+            <div class="play-overlay"><div class="play-btn"></div></div>
+        </div>
+        <div class="info-side">
+            <div>
+                <span class="tag">MODERN RESIDENCE</span>
+                <h2>Velux House</h2>
+                <p class="location">Designed by Littlemoon</p>
+                <div class="details">
+                    <span><b>2</b> Stories</span>
+                    <span><b>High</b> Ceiling</span>
+                    <span><b>Mobile</b> Optimized</span>
+                </div>
+            </div>
+            <button class="btn-view">Launch 3D Walkthrough</button>
+        </div>
+    </div>
+
+    <div class="property-card" onclick="openMe('https://showcase.shapespark.com/riverbend_by_lightform3d/#autoplay')">
+        <div class="thumbnail-side" style="background-image: url('https://www.shapespark.com/v225/img/portfolio/riverbend_by_lightform3d-2x.jpg')">
+            <div class="play-overlay"><div class="play-btn"></div></div>
+        </div>
+        <div class="info-side">
+            <div>
+                <span class="tag">RIVERSIDE ESTATE</span>
+                <h2>Riverbend</h2>
+                <p class="location">Designed by Lightform3D</p>
+                <div class="details">
+                    <span><b>Premium</b> Interior</span>
+                    <span><b>4K</b> Textures</span>
+                    <span><b>Real-time</b> Lighting</span>
+                </div>
+            </div>
+            <button class="btn-view">Launch 3D Walkthrough</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeMe()">CLOSE [X]</button>
+        <iframe id="frame" allowfullscreen="true" allow="gyroscope; accelerometer; xr-spatial-tracking; vr;"></iframe>
+    </div>
+</div>
+
+<script>
+    const m = document.getElementById('modal');
+    const f = document.getElementById('frame');
+
+    function openMe(url) {
+        f.src = url;
+        m.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMe() {
+        m.style.display = 'none';
+        f.src = '';
+        document.body.style.overflow = 'auto';
+    }
+
+    window.onclick = function(e) { if(e.target == m) closeMe(); }
+</script>
+
+</body>
+</html>
